@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>My Class Schedule</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f9; padding: 20px; }
+        h1 { text-align: center; color: #333; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; background: white; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: center; }
+        th { background-color: #007bff; color: white; }
+        tr:nth-child(even) { background-color: #f2f2f2; }
+        .nav { text-align: center; margin-bottom: 20px; }
+        .btn { padding: 10px 20px; background: #28a745; color: white; text-decoration: none; border-radius: 5px; }
+    </style>
+</head>
+<body>
+
+<div class="nav">
+    <h1>Student Timetable</h1>
+
+    <div style="margin-bottom: 15px;">
+        <a href="/navigation" class="btn" style="background-color: #17a2b8;">📍 Open Campus Map</a>
+
+        <a href="/login" class="btn">🔒 Admin Login</a>
+    </div>
+</div>
+
+<table>
+    <thead>
+    <tr>
+        <th>Day</th>
+        <th>Time</th>
+        <th>Course</th>
+        <th>Professor</th>
+        <th>Location</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="cls : ${classes}">
+        <td th:text="${cls.dayOfWeek}">Monday</td>
+        <td th:text="${cls.startTime} + ' - ' + ${cls.endTime}">10:00</td>
+        <td th:text="${cls.courseName}">Math</td>
+        <td th:text="${cls.professor}">Dr. Smith</td>
+        <td th:text="${cls.room.name} + ' (' + ${cls.room.building.name} + ')'">Room 101</td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

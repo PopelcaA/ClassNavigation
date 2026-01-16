@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>UVT Campus Navigation</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 20px; background-color: #f4f4f9; }
+        .container { max-width: 900px; margin: auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        h1 { text-align: center; color: #2c3e50; }
+        .controls { display: flex; justify-content: space-between; gap: 15px; margin-bottom: 25px; background: #ecf0f1; padding: 15px; border-radius: 8px; }
+        select, button { padding: 12px; border-radius: 6px; border: 1px solid #bdc3c7; width: 100%; font-size: 16px; }
+        button { background-color: #3498db; color: white; border: none; cursor: pointer; font-weight: bold; transition: background 0.3s; }
+        button:hover { background-color: #2980b9; }
+
+        .map-card { text-align: center; padding: 40px; background: #e8f6fd; border-radius: 10px; margin-top: 20px; border: 2px dashed #3498db; }
+        .open-map-btn { display: inline-block; background-color: #27ae60; color: white; padding: 15px 30px; font-size: 18px; text-decoration: none; border-radius: 30px; font-weight: bold; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: transform 0.2s; }
+        .open-map-btn:hover { background-color: #2ecc71; transform: scale(1.05); }
+
+        .back-link { display: block; margin-top: 25px; text-align: center; color: #7f8c8d; text-decoration: none; font-size: 14px; }
+        .back-link:hover { color: #34495e; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>UVT Campus Navigation</h1>
+
+    <form action="/navigation" method="get" class="controls">
+        <select name="startId" required>
+            <option value="" disabled selected>Start Location</option>
+            <option th:each="b : ${buildings}" th:value="${b.id}" th:text="${b.name}"></option>
+        </select>
+
+        <select name="endId" required>
+            <option value="" disabled selected>Destination</option>
+            <option th:each="b : ${buildings}" th:value="${b.id}" th:text="${b.name}"></option>
+        </select>
+
+        <button type="submit">Prepare Route</button>
+    </form>
+
+    <div th:if="${mapUrl}" class="map-card">
+        <h3 style="color:#2c3e50; margin-bottom: 20px;">
+            Route Ready: <span th:text="${startBuilding.name}"></span>
+            →
+            <span th:text="${endBuilding.name}"></span>
+        </h3>
+
+        <a th:href="${mapUrl}" target="_blank" class="open-map-btn">
+            📍 Open Route in Google Maps
+        </a>
+        <p style="margin-top: 15px; color: #666; font-size: 0.9em;">(Opens walking directions in a new tab)</p>
+    </div>
+
+    <a href="/schedule" class="back-link">← Back to Class Schedule</a>
+</div>
+
+</body>
+</html>
